@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CA Safety AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="script.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-mark">CA</div>
+        <div>
+          <p class="brand-name">CA Safety AI</p>
+          <p class="brand-tag">Travel Smarter. Travel Safer.</p>
+        </div>
+      </div>
+      <button class="icon-btn sos-nav" data-screen="sos-screen">SOS</button>
+    </header>
+
+    <main class="screen active" id="home-screen">
+      <section class="hero-card glass-card">
+        <div>
+          <p class="eyebrow">Welcome back, Maya</p>
+          <h1>Stay ahead of danger with AI-powered travel planning.</h1>
+        </div>
+        <div class="profile-pill">
+          <span>MG</span>
+          <div>
+            <p>Maria Green</p>
+            <p>Traveler • Night Shift</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-actions">
+        <button class="primary-btn" data-screen="planner-screen">Start Journey</button>
+        <button class="secondary-btn sos-button" data-screen="sos-screen">Emergency SOS</button>
+      </section>
+
+      <section class="info-grid">
+        <article class="info-card blue-card">
+          <h2>Safety score</h2>
+          <p id="home-score">82</p>
+        </article>
+        <article class="info-card purple-card">
+          <h2>Trusted contact</h2>
+          <p>Anna, Mom, Raj</p>
+        </article>
+      </section>
+
+      <section class="tips-panel glass-card">
+        <div class="panel-header">
+          <h2>Safety tips</h2>
+          <span>Today</span>
+        </div>
+        <ul class="tips-list">
+          <li>Share your location before leaving.</li>
+          <li>Choose routes with active foot traffic.</li>
+          <li>Avoid isolated shortcuts at night.</li>
+        </ul>
+      </section>
+    </main>
+
+    <main class="screen" id="planner-screen">
+      <section class="screen-title">
+        <button class="back-btn" data-screen="home-screen">←</button>
+        <h2>Journey Planner</h2>
+      </section>
+
+      <form class="planner-form" id="journey-form">
+        <label>Current location</label>
+        <input type="text" id="current-location" placeholder="e.g. Downtown Station" value="Central Park" required />
+
+        <label>Destination</label>
+        <input type="text" id="destination" placeholder="e.g. Riverfront Mall" value="Riverfront Mall" required />
+
+        <div class="row-gap">
+          <div>
+            <label>Travel date</label>
+            <input type="date" id="travel-date" value="2026-06-22" required />
+          </div>
+          <div>
+            <label>Travel time</label>
+            <input type="time" id="travel-time" value="21:00" required />
+          </div>
+        </div>
+
+        <label>Transportation mode</label>
+        <select id="transport-mode">
+          <option value="walking">Walking</option>
+          <option value="bike">Bike</option>
+          <option value="car">Car</option>
+          <option value="cab">Cab</option>
+          <option value="bus">Bus</option>
+        </select>
+
+        <button class="primary-btn" type="submit">Analyze route</button>
+      </form>
+
+      <section class="planner-summary glass-card" id="planner-summary">
+        <div class="score-row">
+          <div>
+            <p class="mini-label">Safety Score</p>
+            <h3 id="planner-score">--</h3>
+          </div>
+          <div>
+            <p class="mini-label">Route</p>
+            <p id="planner-route">--</p>
+          </div>
+        </div>
+        <div class="grid-list">
+          <div class="data-pill">Police stations<span id="near-police">2</span></div>
+          <div class="data-pill">Hospitals<span id="near-hospitals">1</span></div>
+          <div class="data-pill">Shops<span id="near-shops">4</span></div>
+          <div class="data-pill">Crowded spots<span id="near-crowds">3</span></div>
+          <div class="data-pill">Garages<span id="near-garages">2</span></div>
+        </div>
+      </section>
+    </main>
+
+    <main class="screen" id="analysis-screen">
+      <section class="screen-title">
+        <button class="back-btn" data-screen="planner-screen">←</button>
+        <h2>AI Safety Analysis</h2>
+      </section>
+
+      <section class="analysis-card glass-card">
+        <div class="score-chip">
+          <p>Safety Score</p>
+          <h1 id="analysis-score">82</h1>
+        </div>
+        <div class="risk-block" id="risk-block">Medium Risk</div>
+        <div class="analysis-row">
+          <div>
+            <p>Route</p>
+            <strong id="analysis-route">Green Avenue</strong>
+          </div>
+          <div>
+            <p>ETA</p>
+            <strong id="analysis-time">18 min</strong>
+          </div>
+        </div>
+        <div class="section-line"></div>
+        <div>
+          <p class="section-title">Avoid</p>
+          <ul class="recommendations" id="avoid-list">
+            <li>Isolated roads after 10pm</li>
+            <li>Poorly lit alley near the river</li>
+          </ul>
+        </div>
+        <div>
+          <p class="section-title">Recommendations</p>
+          <ul class="recommendations" id="safety-recs">
+            <li>Share your trip with trusted contacts</li>
+            <li>Stay on the recommended route</li>
+            <li>Keep audio alerts ready</li>
+          </ul>
+        </div>
+      </section>
+      <button class="secondary-btn" id="start-monitor" data-screen="monitor-screen">Start Live Monitoring</button>
+    </main>
+
+    <main class="screen" id="monitor-screen">
+      <section class="screen-title">
+        <button class="back-btn" data-screen="analysis-screen">←</button>
+        <h2>Live Journey Monitoring</h2>
+      </section>
+
+      <section class="monitor-card glass-card">
+        <div class="status-row">
+          <div>
+            <p class="mini-label">Journey status</p>
+            <strong>En route</strong>
+          </div>
+          <div>
+            <p class="mini-label">Battery</p>
+            <strong id="battery-level">86%</strong>
+          </div>
+        </div>
+        <div class="status-pill green-pill">Live location active</div>
+        <div class="status-pill secondary-pill">Trip sharing enabled</div>
+        <div class="status-pill alert-pill">Safety status: Monitoring</div>
+        <div class="trusted-list">
+          <p class="section-title">Trusted contacts</p>
+          <div class="contact-pill">Anna</div>
+          <div class="contact-pill">Mom</div>
+          <div class="contact-pill">Raj</div>
+        </div>
+      </section>
+      <p class="monitor-note">AI is continuously monitoring your journey.</p>
+      <button class="secondary-btn sos-button" data-screen="sos-screen">Activate SOS</button>
+    </main>
+
+    <main class="screen" id="sos-screen">
+      <section class="screen-title">
+        <button class="back-btn" data-screen="home-screen">←</button>
+        <h2>Emergency SOS</h2>
+      </section>
+
+      <section class="sos-card glass-card">
+        <p class="eyebrow">Emergency action ready</p>
+        <div class="sos-bubble">
+          <p>Press once to simulate emergency response.</p>
+        </div>
+        <button class="sos-action-btn" id="sos-action">ACTIVATE SOS</button>
+        <div class="emergency-actions" id="sos-log">
+          <p class="mini-label">Simulation log</p>
+          <ul>
+            <li>Live location shared with emergency contacts</li>
+            <li>Audio recording started</li>
+            <li>Loud alarm activated</li>
+            <li>Nearby police station alerted</li>
+            <li>Emergency notification sent</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const screens = document.querySelectorAll('.screen');
+    const navButtons = document.querySelectorAll('[data-screen]');
+    const journeyForm = document.getElementById('journey-form');
+    const sosAction = document.getElementById('sos-action');
+    const plannerSummary = document.getElementById('planner-summary');
+    const homeScore = document.getElementById('home-score');
+    const riskBlock = document.getElementById('risk-block');
+    const analysisScore = document.getElementById('analysis-score');
+    const plannerScore = document.getElementById('planner-score');
+    const plannerRoute = document.getElementById('planner-route');
+    const analysisRoute = document.getElementById('analysis-route');
+    const analysisTime = document.getElementById('analysis-time');
+    const nearPolice = document.getElementById('near-police');
+    const nearHospitals = document.getElementById('near-hospitals');
+    const nearShops = document.getElementById('near-shops');
+    const nearCrowds = document.getElementById('near-crowds');
+    const nearGarages = document.getElementById('near-garages');
+
+    function showScreen(screenId) {
+      screens.forEach(screen => {
+        screen.classList.toggle('active', screen.id === screenId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const target = button.dataset.screen;
+        if (target) showScreen(target);
+      });
+    });
+
+    function computeSafetyScore({ time, mode }) {
+      let score = 78;
+      const hour = parseInt(time.split(':')[0], 10);
+
+      if (hour >= 20 || hour <= 5) score -= 18;
+      if (mode === 'walking') score -= 8;
+      if (mode === 'bike') score -= 4;
+      if (mode === 'bus') score += 6;
+      if (mode === 'car' || mode === 'cab') score += 8;
+      return Math.max(12, Math.min(96, score));
+    }
+
+    function riskLabel(score) {
+      if (score <= 30) return { label: 'High Risk', color: '#ff5f5f' };
+      if (score <= 70) return { label: 'Medium Risk', color: '#f4b44c' };
+      return { label: 'Safe', color: '#4ccb91' };
+    }
+
+    journeyForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const time = document.getElementById('travel-time').value;
+      const mode = document.getElementById('transport-mode').value;
+      const score = computeSafetyScore({ time, mode });
+      const route = mode === 'walking' ? 'Main Avenue route' : 'Greenway safe corridor';
+      const eta = mode === 'walking' ? '24 min' : mode === 'bike' ? '16 min' : '12 min';
+
+      plannerSummary.classList.add('visible');
+      plannerScore.textContent = `${score}/100`;
+      plannerRoute.textContent = route;
+      analysisScore.textContent = score;
+      analysisRoute.textContent = route;
+      analysisTime.textContent = eta;
+      homeScore.textContent = score;
+      const risk = riskLabel(score);
+      riskBlock.textContent = risk.label;
+      riskBlock.style.background = `${risk.color}22`;
+      riskBlock.style.color = risk.color;
+      nearPolice.textContent = score > 65 ? '3' : '2';
+      nearHospitals.textContent = score > 50 ? '2' : '1';
+      nearShops.textContent = score > 60 ? '5' : '3';
+      nearCrowds.textContent = score > 60 ? '4' : '2';
+      nearGarages.textContent = score > 50 ? '3' : '2';
+      showScreen('analysis-screen');
+    });
+
+    sosAction.addEventListener('click', () => {
+      sosAction.textContent = 'SOS ACTIVATED';
+      sosAction.classList.add('active');
+      setTimeout(() => {
+        sosAction.textContent = 'ACTIVATE SOS';
+        sosAction.classList.remove('active');
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
